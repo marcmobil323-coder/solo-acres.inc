@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo Acres — Terrenos en Arizona</title>
+<meta name="description" content="Solo Acres — Compra y venta de terrenos en Arizona. Encuentra tu próximo lote hoy.">
+
+<!-- Open Graph / social share preview — update og:url once live -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solo Acres">
+<meta property="og:title" content="Solo Acres — Terrenos en Arizona">
+<meta property="og:description" content="Compra y venta de terrenos en Arizona. Encuentra tu próximo lote para construir, invertir o tener un lugar que puedas llamar tuyo.">
+<meta property="og:image" content="https://www.solo-acres.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.solo-acres.com/">
+<meta property="og:locale" content="es_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solo Acres — Terrenos en Arizona">
+<meta name="twitter:description" content="Compra y venta de terrenos en Arizona. Encuentra tu próximo lote para construir, invertir o tener un lugar que puedas llamar tuyo.">
+<meta name="twitter:image" content="https://www.solo-acres.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- RESET / BASE ---------- */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;background:none;border:0;cursor:pointer;color:inherit;}
+  ul{list-style:none;}
+
+  :root{
+    --ink:#14110D;
+    --ink-soft:#201A12;
+    --sand:#F6F1E6;
+    --sand-2:#EBDFC7;
+    --gold:#E7AE23;
+    --gold-deep:#A97A0E;
+    --clay:#A85C36;
+    --text-dark:#2B2620;
+    --text-mute:rgba(43,38,32,.66);
+    --white:#FFFFFF;
+    --off-white:rgba(255,255,255,.82);
+    --off-white-mute:rgba(255,255,255,.58);
+    --line-gold:rgba(231,174,35,.4);
+    --maxw:1180px;
+    --font-display:'Anton', sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  body{
+    font-family:var(--font-body);
+    color:var(--text-dark);
+    background:
+      radial-gradient(rgba(43,38,32,.07) 1px, transparent 1.4px) 0 0/26px 26px,
+      var(--sand);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em;line-height:1;font-weight:400;}
+
+  .container{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem);}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+  .skip-link{position:fixed;top:-60px;left:1rem;background:var(--gold);color:var(--ink);padding:.6rem 1rem;font-weight:700;z-index:999;transition:top .2s;}
+  .skip-link:focus{top:1rem;}
+
+  /* ---------- BUTTONS / TAGS ---------- */
+  .btn-solid,.btn-outline,.btn-text{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--font-body);font-weight:700;font-size:.92rem;
+    text-transform:uppercase;letter-spacing:.04em;
+    padding:.9rem 1.5rem;transition:transform .15s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    white-space:nowrap;
+  }
+  .btn-solid{background:var(--gold);color:var(--ink);}
+  .btn-solid:hover{background:var(--white);transform:translateY(-2px);}
+  .btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:var(--white);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+  .btn-outline.on-sand{border-color:rgba(43,38,32,.35);color:var(--text-dark);}
+  .btn-outline.on-sand:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
+  .btn-text{padding:0;color:var(--text-dark);border-bottom:1.5px solid var(--gold);font-size:.85rem;}
+  .btn-text:hover{color:var(--gold-deep);}
+  .btn-solid.small,.btn-text.small{padding:.65rem 1.1rem;font-size:.78rem;}
+  .btn-text.small{padding:0;}
+
+  .tag{
+    display:inline-block;border:1px solid rgba(43,38,32,.25);color:var(--text-mute);
+    font-size:.72rem;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.03em;
+    padding:.3rem .55rem;margin:0 .35rem .35rem 0;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- ICONS ---------- */
+  .icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;flex-shrink:0;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:200;
+    background:var(--ink);
+    border-bottom:1px solid rgba(231,174,35,.18);
+  }
+  .nav-inner{max-width:var(--maxw);margin-inline:auto;padding:.85rem clamp(1.25rem,5vw,3rem);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  .brand{display:flex;align-items:center;gap:.6rem;color:var(--white);}
+  .brand-icon{width:auto;display:block;flex-shrink:0;}
+  .brand-icon-nav{height:20px;}
+  .brand-icon-footer{height:34px;}
+  .brand-word{font-family:var(--font-display);font-size:1.35rem;letter-spacing:.02em;text-transform:uppercase;color:var(--white);}
+  .footer-brand .brand-word{font-size:1.6rem;}
+
+  nav.links{display:none;align-items:center;gap:2rem;}
+  nav.links a{font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--off-white);
+    padding-bottom:4px;border-bottom:2px solid transparent;transition:color .2s, border-color .2s;}
+  nav.links a:hover,nav.links a.active{color:var(--gold);border-color:var(--gold);}
+
+  .nav-right{display:flex;align-items:center;gap:.9rem;}
+  .nav-call{display:none;color:var(--white);font-family:var(--font-mono);font-size:.85rem;}
+  .nav-call:hover{color:var(--gold);}
+
+  .hamburger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;color:var(--white);}
+  .hamburger span{display:block;height:2px;width:22px;background:currentColor;transition:transform .25s ease, opacity .25s ease;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-menu{display:none;flex-direction:column;gap:0;background:var(--ink);border-top:1px solid rgba(231,174,35,.18);}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:1rem clamp(1.25rem,5vw,3rem);color:var(--off-white);font-weight:600;text-transform:uppercase;
+    letter-spacing:.05em;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.06);}
+  .mobile-menu a.active{color:var(--gold);}
+  .mobile-menu .btn-solid{margin:1rem clamp(1.25rem,5vw,3rem);}
+
+  /* ---------- PAGES ---------- */
+  .page{display:none;}
+  .page.active{display:block;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#14110D 0%,#211A11 70%,#2A2013 100%);
+    padding-block:clamp(4rem,12vw,7.5rem);color:var(--white);}
+  .hero-plat{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:min(70vw,720px);opacity:.16;pointer-events:none;}
+  .hero-inner{position:relative;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3rem);}
+  .eyebrow{font-family:var(--font-mono);font-size:.8rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;}
+  .hero h1{font-size:clamp(2.5rem,7.4vw,5.1rem);max-width:14ch;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p.lede{font-family:var(--font-body);font-size:clamp(1rem,1.6vw,1.18rem);color:var(--off-white);max-width:46ch;
+    margin-top:1.4rem;font-weight:400;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem;align-items:center;}
+  .hero-fb{display:inline-flex;align-items:center;gap:.5rem;color:var(--off-white-mute);font-size:.88rem;margin-top:1.3rem;}
+  .hero-fb:hover{color:var(--gold);}
+  .hero-fb .icon{width:17px;height:17px;}
+
+  /* ---------- VALUE STRIP ---------- */
+  .value-strip{background:var(--sand-2);border-bottom:1px solid rgba(43,38,32,.08);}
+  .value-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 1.25rem;padding-block:2.5rem;}
+  .value-item{display:flex;flex-direction:column;gap:.6rem;}
+  .value-item .icon{color:var(--gold-deep);width:26px;height:26px;}
+  .value-item strong{font-size:.86rem;font-weight:700;line-height:1.35;}
+
+  /* ---------- SECTION HEAD ---------- */
+  .section{padding-block:clamp(3.5rem,8vw,6.5rem);}
+  .section-head{max-width:60ch;margin-bottom:clamp(2rem,5vw,3.2rem);}
+  .section-head .eyebrow{color:var(--gold-deep);}
+  .section-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);color:var(--text-dark);}
+  .section-head p{margin-top:.9rem;color:var(--text-mute);font-size:1.02rem;max-width:52ch;}
+
+  .plat-divider{display:flex;align-items:center;gap:.6rem;color:var(--gold-deep);margin:0 auto 2.2rem;width:100%;max-width:220px;}
+  .plat-divider::before,.plat-divider::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--gold-deep) 0 6px,transparent 6px 11px);}
+  .plat-divider svg{width:14px;height:14px;flex-shrink:0;}
+
+  /* ---------- CARDS / LISTINGS ---------- */
+  .listings-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;}
+  .card{background:var(--white);position:relative;border:1px solid rgba(43,38,32,.1);box-shadow:0 1px 2px rgba(20,17,13,.05), 0 14px 28px -10px rgba(20,17,13,.2);}
+  .card::before,.card::after,.card .cbl,.card .cbr{content:"";position:absolute;width:14px;height:14px;border-color:var(--gold);z-index:2;}
+  .card::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+  .card::after{top:-1px;right:-1px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);}
+  .card .cbl{bottom:-1px;left:-1px;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);}
+  .card .cbr{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+  .card-map{background:var(--ink);height:190px;display:flex;align-items:center;justify-content:center;}
+  .parcel-svg{width:78%;height:78%;}
+  .parcel-poly{fill:rgba(231,174,35,.1);stroke:var(--gold);stroke-width:1.4;stroke-dasharray:4 3;}
+  .pin-dot{fill:var(--gold);}
+  .compass line{stroke:rgba(255,255,255,.4);stroke-width:1.2;}
+  .compass polygon{fill:rgba(255,255,255,.4);}
+  .compass text{font-family:var(--font-mono);font-size:8px;fill:rgba(255,255,255,.45);}
+  .parcel-acres{font-family:var(--font-mono);font-weight:700;font-size:26px;fill:var(--white);}
+  .parcel-unit{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;fill:rgba(255,255,255,.5);}
+  .card-body{padding:1.4rem 1.4rem 1.5rem;}
+  .card-title{font-family:var(--font-body);font-weight:700;font-size:1.08rem;text-transform:none;letter-spacing:0;}
+  .card-area{font-family:var(--font-mono);font-size:.76rem;color:var(--text-mute);margin-top:.25rem;text-transform:uppercase;letter-spacing:.03em;}
+  .card-figures{display:flex;justify-content:space-between;align-items:baseline;margin-top:.9rem;padding-top:.9rem;border-top:1px dashed rgba(43,38,32,.18);}
+  .card-figures .fig{font-family:var(--font-mono);font-size:.85rem;color:var(--text-mute);}
+  .card-figures .fig strong{color:var(--text-dark);font-size:1rem;}
+  .card-figures .price{font-size:1.15rem;font-weight:700;color:var(--gold-deep);}
+  .card-blurb{margin-top:.9rem;font-size:.92rem;color:var(--text-mute);}
+  .card-tags{margin-top:1rem;}
+  .card-actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem;}
+
+  .disclaimer{font-size:.82rem;color:var(--text-mute);margin-top:.6rem;}
+
+  /* ---------- SORT BAR ---------- */
+  .sort-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem;}
+  .sort-btn{font-family:var(--font-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;
+    padding:.55rem .9rem;border:1px solid rgba(43,38,32,.25);color:var(--text-mute);transition:all .2s;}
+  .sort-btn:hover{border-color:var(--gold-deep);color:var(--text-dark);}
+  .sort-btn.active{background:var(--ink);border-color:var(--ink);color:var(--gold);}
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{background:var(--gold);color:var(--ink);padding-block:clamp(3rem,7vw,4.5rem);text-align:center;}
+  .cta-band h2{font-size:clamp(1.7rem,5vw,3rem);}
+  .cta-band p{margin-top:.8rem;font-size:1rem;font-weight:500;}
+  .cta-band .btn-solid{background:var(--ink);color:var(--gold);margin-top:1.6rem;}
+  .cta-band .btn-solid:hover{background:var(--white);color:var(--ink);}
+
+  /* ---------- WHY-US / STEPS (Nosotros) ---------- */
+  .why-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;}
+  .why-card{position:relative;background:var(--white);border:1px solid rgba(43,38,32,.1);padding:1.6rem;box-shadow:0 1px 2px rgba(20,17,13,.05), 0 14px 28px -10px rgba(20,17,13,.2);}
+
+  /* ---------- DARK SECTION VARIANT ---------- */
+  .section-dark{background:var(--ink);}
+  .section-dark .eyebrow{color:var(--gold);}
+  .section-dark .section-head h2{color:var(--white);}
+  .section-dark .section-head p{color:var(--off-white-mute);}
+  .section-dark .why-card{background:var(--ink-soft);border-color:rgba(255,255,255,.12);box-shadow:none;}
+  .section-dark .why-card::before,.section-dark .why-card::after{border-color:var(--gold);}
+  .section-dark .why-card h3{color:var(--white);}
+  .section-dark .why-card p{color:var(--off-white-mute);}
+  .section-dark .why-card .icon{color:var(--gold);}
+  .section-dark .btn-outline.on-sand{border-color:rgba(255,255,255,.5);color:var(--white);}
+  .section-dark .btn-outline.on-sand:hover{border-color:var(--gold);color:var(--gold);}
+  .why-card::before,.why-card::after{content:"";position:absolute;width:12px;height:12px;}
+  .why-card::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+  .why-card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+  .why-card .icon{color:var(--gold-deep);width:26px;height:26px;margin-bottom:.9rem;}
+  .why-card h3{font-family:var(--font-body);text-transform:none;font-weight:700;font-size:1.05rem;letter-spacing:0;margin-bottom:.5rem;}
+  .why-card p{font-size:.92rem;color:var(--text-mute);}
+
+  .steps{display:grid;grid-template-columns:1fr;gap:1.5rem;counter-reset:step;margin-top:1rem;}
+  .step{display:flex;gap:1rem;align-items:flex-start;}
+  .step-num{font-family:var(--font-mono);font-weight:700;color:var(--gold-deep);font-size:1.4rem;line-height:1;flex-shrink:0;}
+  .step h3{font-family:var(--font-body);text-transform:none;font-weight:700;font-size:1rem;letter-spacing:0;margin-bottom:.3rem;}
+  .step p{font-size:.9rem;color:var(--text-mute);}
+
+  /* ---------- CONTACTO ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:start;}
+  .contact-card{background:var(--ink);color:var(--white);padding:clamp(1.8rem,4vw,2.6rem);position:relative;}
+  .contact-card::before,.contact-card::after{content:"";position:absolute;width:16px;height:16px;}
+  .contact-card::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+  .contact-card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+  .contact-row{display:flex;gap:1rem;align-items:flex-start;padding-block:1.1rem;border-bottom:1px solid rgba(255,255,255,.1);}
+  .contact-row:last-of-type{border-bottom:0;}
+  .contact-row .icon{color:var(--gold);margin-top:.15rem;}
+  .contact-row .label{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--off-white-mute);}
+  .contact-row .value{font-size:1.05rem;font-weight:600;margin-top:.2rem;}
+  .contact-row .value.mono{font-family:var(--font-mono);}
+  .contact-card .btn-outline{margin-top:1.5rem;width:100%;justify-content:center;}
+  .map-wrap{position:relative;min-height:340px;border:1px solid rgba(43,38,32,.15);}
+  .map-wrap::before,.map-wrap::after{content:"";position:absolute;width:16px;height:16px;z-index:3;}
+  .map-wrap::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+  .map-wrap::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+  .map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.15) contrast(1.05);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--off-white-mute);padding-block:clamp(3rem,6vw,4rem) 1.5rem;}
+  .footer-grid{display:grid;grid-template-columns:1fr;gap:2.2rem;padding-bottom:2.2rem;border-bottom:1px solid rgba(255,255,255,.08);}
+  .footer-brand .brand{margin-bottom:.9rem;}
+  .footer-brand p{font-size:.88rem;max-width:34ch;}
+  .footer-col h4{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--off-white);margin-bottom:.9rem;}
+  .footer-col a,.footer-col p{display:block;font-size:.9rem;margin-bottom:.6rem;color:var(--off-white-mute);}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{display:flex;flex-direction:column;gap:.6rem;padding-top:1.4rem;font-size:.8rem;}
+
+  /* ---------- AI ASSISTANT WIDGET ---------- */
+  .ai-fab{
+    position:fixed;right:1.1rem;bottom:1.1rem;z-index:300;
+    width:56px;height:56px;border-radius:50%;
+    background:var(--gold);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 28px rgba(20,17,13,.4);
+    transition:transform .15s ease;
+  }
+  .ai-fab:hover{transform:scale(1.06);}
+  .ai-fab .icon{width:24px;height:24px;stroke-width:1.8;}
+
+  .ai-panel{
+    position:fixed;right:1.1rem;bottom:5.2rem;z-index:300;
+    width:min(370px,calc(100vw - 2.2rem));
+    height:min(72vh,540px);
+    background:var(--sand);border:1px solid rgba(43,38,32,.12);
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 24px 60px rgba(20,17,13,.4);
+    opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .ai-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+
+  .ai-panel-header{background:var(--ink);color:var(--white);padding:.9rem 1.1rem;
+    display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+  .ai-panel-title{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.02em;font-size:.98rem;}
+  .ai-panel-sub{font-size:.72rem;color:var(--off-white-mute);margin-top:.15rem;}
+  .ai-close{color:var(--white);font-size:1.5rem;line-height:1;padding:.1rem .4rem;flex-shrink:0;}
+  .ai-close:hover{color:var(--gold);}
+
+  .ai-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;}
+  .ai-msg{max-width:88%;padding:.6rem .8rem;font-size:.85rem;line-height:1.55;white-space:pre-wrap;}
+  .ai-msg-bot{background:var(--white);border:1px solid rgba(43,38,32,.1);align-self:flex-start;}
+  .ai-msg-user{background:var(--ink);color:var(--white);align-self:flex-end;}
+  .ai-msg-typing{background:var(--white);border:1px solid rgba(43,38,32,.1);align-self:flex-start;color:var(--text-mute);font-style:italic;}
+
+  .ai-input-row{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid rgba(43,38,32,.1);flex-shrink:0;}
+  .ai-input-row input{flex:1;min-width:0;border:1px solid rgba(43,38,32,.22);padding:.6rem .8rem;
+    font-family:var(--font-body);font-size:.85rem;background:var(--white);color:var(--text-dark);}
+  .ai-input-row input:focus-visible{outline:2px solid var(--gold);outline-offset:-1px;}
+  .ai-send{width:40px;height:40px;flex-shrink:0;background:var(--gold);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;}
+  .ai-send:disabled{opacity:.5;}
+  .ai-send .icon{width:18px;height:18px;stroke-width:2;}
+  .ai-disclaimer{font-size:.66rem;color:var(--text-mute);padding:0 .9rem .8rem;text-align:center;flex-shrink:0;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (min-width:720px){
+    .value-grid{grid-template-columns:repeat(4,1fr);}
+    .why-grid{grid-template-columns:repeat(3,1fr);}
+    .listings-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1.3fr repeat(3,1fr);}
+  }
+  @media (min-width:980px){
+    nav.links{display:flex;}
+    .nav-call{display:inline-block;}
+    .hamburger{display:none;}
+    .listings-grid{grid-template-columns:repeat(3,1fr);}
+    .contact-grid{grid-template-columns:.9fr 1.1fr;}
+    .map-wrap{min-height:100%;}
+    .steps{grid-template-columns:repeat(3,1fr);}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+<a href="#inicio" class="skip-link">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="Solo Acres — Inicio">
+      <img class="brand-icon brand-icon-nav" src="data:image/png;base64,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" alt="">
+      <span class="brand-word">Solo Acres</span>
+    </a>
+
+    <nav class="links" id="navLinks" aria-label="Navegación principal">
+      <a href="#inicio" data-page-link="inicio">Inicio</a>
+      <a href="#terrenos" data-page-link="terrenos">Terrenos</a>
+      <a href="#nosotros" data-page-link="nosotros">Nosotros</a>
+      <a href="#contacto" data-page-link="contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="tel:+16232884632" class="nav-call">623-288-4632</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
+    <a href="#inicio" data-page-link="inicio">Inicio</a>
+    <a href="#terrenos" data-page-link="terrenos">Terrenos</a>
+    <a href="#nosotros" data-page-link="nosotros">Nosotros</a>
+    <a href="#contacto" data-page-link="contacto">Contacto</a>
+    <a href="tel:+16232884632" class="btn-solid">Llamar 623-288-4632</a>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <!-- ===================== INICIO ===================== -->
+  <section class="page active" id="inicio" data-page>
+    <div class="hero">
+      <svg class="hero-plat" viewBox="0 0 400 400" aria-hidden="true">
+        <polygon points="60,340 340,360 300,60 110,50" fill="none" stroke="#E7AE23" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <circle cx="60" cy="340" r="4" fill="#E7AE23"/>
+        <circle cx="340" cy="360" r="4" fill="#E7AE23"/>
+        <circle cx="300" cy="60" r="4" fill="#E7AE23"/>
+        <circle cx="110" cy="50" r="4" fill="#E7AE23"/>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">Bienes raíces · Phoenix, Arizona</p>
+        <h1>Creating value from the <em>ground up.</em></h1>
+        <p class="lede">En Solo Acres compramos y vendemos terrenos en toda Arizona. Encuentra tu próximo lote — para construir, invertir o simplemente tener un lugar que puedas llamar tuyo.</p>
+        <div class="hero-ctas">
+          <a href="#terrenos" class="btn-solid">Ver terrenos disponibles</a>
+          <a href="tel:+16232884632" class="btn-outline">Llamar 623-288-4632</a>
+        </div>
+        <a href="https://www.facebook.com/profile.php?id=61567215188215" target="_blank" rel="noopener" class="hero-fb">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15 8.5h2V5.4c-.34-.05-1.52-.15-2.9-.15-2.87 0-4.84 1.75-4.84 4.97V13H6.5v3.5h2.76V23h3.6v-6.5h2.73l.43-3.5h-3.16V10.6c0-1.01.27-1.7 1.7-1.7Z"/></svg>
+          O escríbenos por Facebook
+        </a>
+      </div>
+    </div>
+
+    <div class="value-strip">
+      <div class="container value-grid">
+        <div class="value-item reveal">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5S16.4 3 12 3 5 5.4 5 9.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+          <strong>Terrenos en toda Arizona</strong>
+        </div>
+        <div class="value-item reveal">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M8 12l3 3 6-7"/><circle cx="12" cy="12" r="9.5"/></svg>
+          <strong>Atención directa, sin vueltas</strong>
+        </div>
+        <div class="value-item reveal">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+          <strong>Ubicaciones verificadas</strong>
+        </div>
+        <div class="value-item reveal">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2Z"/></svg>
+          <strong>Te respondemos rápido</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Algunos ejemplos</p>
+          <h2>Terrenos destacados</h2>
+          <p>Un vistazo rápido a los terrenos que manejamos. Contáctanos para ver disponibilidad actualizada.</p>
+        </div>
+        <div class="listings-grid" id="featuredGrid"></div>
+        <div style="text-align:center;margin-top:2.5rem">
+          <a href="#terrenos" class="btn-outline on-sand">Ver todos los terrenos →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Ventajas</p>
+          <h2>Por qué comprar terreno con nosotros</h2>
+          <p>Comprar tierra no tiene que ser complicado. Así trabajamos en Solo Acres.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            <h3>Trato directo</h3>
+            <p>Hablas con nosotros, no con una fila de agentes. Todo el proceso es cara a cara.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+            <h3>Terrenos que conocemos</h3>
+            <p>Revisamos cada lote antes de ofrecerlo, así te damos información real y no solo un anuncio.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5S16.4 3 12 3 5 5.4 5 9.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            <h3>Enfocados en Arizona</h3>
+            <p>Solo trabajamos terrenos en Arizona, así que conocemos bien cada zona que ofrecemos.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 12l3 3 6-7"/><circle cx="12" cy="12" r="9.5"/></svg>
+            <h3>Precios claros</h3>
+            <p>Sin letras chiquitas ni cargos escondidos. Sabes exactamente qué estás pagando.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
+            <h3>Para lo que necesites</h3>
+            <p>Ya sea para construir, invertir o simplemente asegurar tu propio pedazo de tierra.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2Z"/></svg>
+            <h3>Respuesta rápida</h3>
+            <p>Por teléfono o Facebook, te contestamos pronto — sin dejarte esperando días.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <div class="container">
+        <h2 class="reveal">Discover a lot of possibilities</h2>
+        <p class="reveal">Cuéntanos qué tipo de terreno buscas y te ayudamos a encontrarlo.</p>
+        <a href="tel:+16232884632" class="btn-solid reveal">Llamar ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TERRENOS ===================== -->
+  <section class="page" id="terrenos" data-page>
+    <div class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Disponibilidad</p>
+          <h2>Terrenos disponibles</h2>
+          <p>Estos son algunos de nuestros terrenos en Arizona. Contáctanos para conocer disponibilidad actualizada, fotos adicionales y detalles de cada lote.</p>
+        </div>
+
+        <div class="sort-bar" role="group" aria-label="Ordenar terrenos">
+          <button class="sort-btn active" data-sort="default">Todos</button>
+          <button class="sort-btn" data-sort="price-asc">Precio: menor a mayor</button>
+          <button class="sort-btn" data-sort="price-desc">Precio: mayor a menor</button>
+          <button class="sort-btn" data-sort="size-desc">Tamaño: mayor a menor</button>
+        </div>
+
+        <div class="listings-grid" id="listingsGrid"></div>
+        <p class="disclaimer">* Ejemplos de referencia — disponibilidad, tamaños y precios sujetos a cambio. Pregunta por el inventario actual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NOSOTROS ===================== -->
+  <section class="page" id="nosotros" data-page>
+    <div class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2>Sobre Solo Acres</h2>
+          <p>Ayudamos a encontrar terreno en Arizona sin complicaciones. Trabajamos directamente contigo — sin intermediarios ni procesos confusos — para que encuentres el lote correcto, ya sea para construir, invertir o asegurar tu propio pedazo de tierra.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            <h3>Atención personalizada</h3>
+            <p>Hablas directamente con nosotros — por teléfono o Facebook — sin pasar por una fila de agentes.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+            <h3>Conocimiento del terreno</h3>
+            <p>Revisamos cada lote que ofrecemos para poder darte información clara sobre ubicación y acceso.</p>
+          </div>
+          <div class="why-card reveal">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
+            <h3>Proceso directo</h3>
+            <p>Sin letras chiquitas ni pasos innecesarios: te guiamos desde la primera llamada hasta el cierre.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <div><h3>Cuéntanos qué buscas</h3><p>La zona, el tamaño y el presupuesto que tienes en mente.</p></div>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">02</span>
+            <div><h3>Te mostramos opciones</h3><p>Compartimos los terrenos disponibles que hacen sentido para ti.</p></div>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">03</span>
+            <div><h3>Cerramos juntos</h3><p>Coordinamos los siguientes pasos de forma directa y clara.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <div class="container">
+        <h2 class="reveal">Discover a lot of possibilities</h2>
+        <p class="reveal">¿Tienes preguntas antes de decidir? Escríbenos, con gusto te orientamos.</p>
+        <a href="#contacto" class="btn-solid reveal">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section class="page" id="contacto" data-page>
+    <div class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Hablemos</p>
+          <h2>Contáctanos</h2>
+          <p>Llámanos o escríbenos por Facebook — te respondemos lo antes posible.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div class="contact-row">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2Z"/></svg>
+              <div>
+                <p class="label">Teléfono</p>
+                <a class="value mono" href="tel:+16232884632">623-288-4632</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M15 8.5h2V5.4c-.34-.05-1.52-.15-2.9-.15-2.87 0-4.84 1.75-4.84 4.97V13H6.5v3.5h2.76V23h3.6v-6.5h2.73l.43-3.5h-3.16V10.6c0-1.01.27-1.7 1.7-1.7Z"/></svg>
+              <div>
+                <p class="label">Facebook</p>
+                <span class="value">Solo Acres</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5S16.4 3 12 3 5 5.4 5 9.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+              <div>
+                <p class="label">Oficina</p>
+                <span class="value">3802 N 53rd Ave, Phoenix, AZ 85031</span>
+              </div>
+            </div>
+            <a href="https://www.facebook.com/profile.php?id=61567215188215" target="_blank" rel="noopener" class="btn-outline">Mensaje por Facebook</a>
+          </div>
+
+          <div class="map-wrap reveal">
+            <iframe title="Mapa — Solo Acres, Phoenix AZ" loading="lazy" allowfullscreen
+              src="https://www.google.com/maps?q=3802+N+53rd+Ave,+Phoenix,+AZ+85031&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand">
+          <img class="brand-icon brand-icon-footer" src="data:image/png;base64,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" alt="">
+          <span class="brand-word">Solo Acres</span>
+        </a>
+        <p>Compra y venta de terrenos en Arizona. Creating value from the ground up.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#terrenos">Terrenos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="tel:+16232884632">623-288-4632</a>
+        <a href="https://www.facebook.com/profile.php?id=61567215188215" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-col">
+        <h4>Oficina</h4>
+        <p>3802 N 53rd Ave<br>Phoenix, AZ 85031</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="year"></span>
+    </div>
+  </div>
+</footer>
+
+<div class="ai-widget">
+  <button id="aiToggle" class="ai-fab" aria-label="Abrir asistente de inversión" aria-expanded="false">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H7l-3 3V4Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+  </button>
+
+  <div id="aiPanel" class="ai-panel" aria-hidden="true">
+    <div class="ai-panel-header">
+      <div>
+        <p class="ai-panel-title">Asistente Solo Acres</p>
+        <p class="ai-panel-sub">¿Es buena inversión? Pregúntame</p>
+      </div>
+      <button id="aiClose" class="ai-close" aria-label="Cerrar asistente">×</button>
+    </div>
+    <div id="aiMessages" class="ai-messages">
+      <div class="ai-msg ai-msg-bot">Hola 👋 Puedo ayudarte a pensar si comprar un terreno tiene sentido para ti — qué factores afectan el valor, costos a considerar, preguntas que vale la pena hacer antes de decidir. ¿Qué quieres saber?</div>
+    </div>
+    <div class="ai-input-row">
+      <input id="aiInput" type="text" placeholder="Ej: ¿5 acres en Kingman es buena inversión?" autocomplete="off" maxlength="500">
+      <button id="aiSend" class="ai-send" aria-label="Enviar pregunta">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="ai-disclaimer">Información general y educativa — no es asesoría financiera.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- EJEMPLOS — reemplazar con terrenos reales del cliente ---------- */
+  var listings = [
+    { id:1, name:"Terreno cerca de Wickenburg", area:"Condado de Maricopa", acres:5.2, price:18500,
+      blurb:"Terreno plano con acceso por camino, cerca de zonas residenciales en desarrollo.",
+      tags:["Acceso por camino","Sin HOA"] },
+    { id:2, name:"Terreno en Golden Valley", area:"Condado de Mohave", acres:2.5, price:9900,
+      blurb:"Lote tranquilo con vistas abiertas al desierto, ideal para casa o remolque.",
+      tags:["Vista al desierto","Ideal para RV"] },
+    { id:3, name:"Terreno cerca de Kingman", area:"Condado de Mohave", acres:10, price:24000,
+      blurb:"Diez acres con privacidad y espacio de sobra, a minutos de la ciudad.",
+      tags:["10 acres","Cerca de la ciudad"] },
+    { id:4, name:"Terreno en Yucca", area:"Condado de Mohave", acres:1, price:6500,
+      blurb:"Lote de un acre, una opción accesible para empezar a invertir en tierra.",
+      tags:["Precio accesible","Para invertir"] },
+    { id:5, name:"Terreno cerca de Wittmann", area:"Condado de Maricopa", acres:4.4, price:21000,
+      blurb:"Terreno con buen acceso, cerca de comunidades rurales establecidas.",
+      tags:["Buen acceso","Zona rural"] }
+  ];
+
+  var shapes = [
+    [[30,112],[172,122],[150,24],[46,18]],
+    [[20,100],[100,126],[182,90],[158,18],[48,14]],
+    [[26,30],[122,14],[176,70],[142,126],[40,108]]
+  ];
+
+  function parcelSVG(idx, acres){
+    var pts = shapes[idx % shapes.length];
+    var pointsStr = pts.map(function(p){ return p.join(","); }).join(" ");
+    var dots = pts.map(function(p){ return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" class="pin-dot"></circle>'; }).join("");
+    return '' +
+      '<svg viewBox="0 0 200 140" class="parcel-svg" aria-hidden="true">' +
+        '<polygon points="'+pointsStr+'" class="parcel-poly"></polygon>' +
+        dots +
+        '<g class="compass" transform="translate(174,22)">' +
+          '<line x1="0" y1="9" x2="0" y2="-9"></line>' +
+          '<polygon points="0,-9 -3,-3 3,-3"></polygon>' +
+          '<text x="0" y="19" text-anchor="middle">N</text>' +
+        '</g>' +
+        '<text x="100" y="74" text-anchor="middle" class="parcel-acres">'+acres+'</text>' +
+        '<text x="100" y="92" text-anchor="middle" class="parcel-unit">ACRES</text>' +
+      '</svg>';
+  }
+
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+
+  function cardHTML(item, idx){
+    var tags = item.tags.map(function(t){ return '<span class="tag">'+t+'</span>'; }).join("");
+    var mapQuery = encodeURIComponent(item.name + " " + item.area + " Arizona");
+    return '' +
+    '<article class="card reveal">' +
+      '<span class="cbl"></span><span class="cbr"></span>' +
+      '<div class="card-map">'+parcelSVG(idx, item.acres)+'</div>' +
+      '<div class="card-body">' +
+        '<h3 class="card-title">'+item.name+'</h3>' +
+        '<p class="card-area">'+item.area+'</p>' +
+        '<div class="card-figures">' +
+          '<span class="fig"><strong>'+item.acres+'</strong> acres</span>' +
+          '<span class="fig price">'+money(item.price)+'</span>' +
+        '</div>' +
+        '<p class="card-blurb">'+item.blurb+'</p>' +
+        '<div class="card-tags">'+tags+'</div>' +
+        '<div class="card-actions">' +
+          '<a class="btn-solid small" href="tel:+16232884632">Preguntar</a>' +
+          '<a class="btn-text small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+mapQuery+'">Ver zona en mapa</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderGrid(el, data){
+    el.innerHTML = data.map(function(item,i){ return cardHTML(item, i); }).join("");
+    setupReveal(el.querySelectorAll(".reveal"));
+  }
+
+  var featuredGrid = document.getElementById("featuredGrid");
+  var listingsGrid = document.getElementById("listingsGrid");
+  renderGrid(featuredGrid, listings.slice(0,3));
+  renderGrid(listingsGrid, listings);
+
+  /* ---------- SORT ---------- */
+  var sortBtns = document.querySelectorAll(".sort-btn");
+  sortBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      sortBtns.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var mode = btn.getAttribute("data-sort");
+      var data = listings.slice();
+      if(mode==="price-asc") data.sort(function(a,b){ return a.price-b.price; });
+      else if(mode==="price-desc") data.sort(function(a,b){ return b.price-a.price; });
+      else if(mode==="size-desc") data.sort(function(a,b){ return b.acres-a.acres; });
+      renderGrid(listingsGrid, data);
+    });
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  var hamburgerBtn = document.getElementById("hamburgerBtn");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function closeMobileMenu(){
+    hamburgerBtn.classList.remove("open");
+    hamburgerBtn.setAttribute("aria-expanded","false");
+    mobileMenu.classList.remove("open");
+  }
+  hamburgerBtn.addEventListener("click", function(){
+    var isOpen = mobileMenu.classList.toggle("open");
+    hamburgerBtn.classList.toggle("open", isOpen);
+    hamburgerBtn.setAttribute("aria-expanded", isOpen ? "true":"false");
+  });
+
+  /* ---------- ROUTER ---------- */
+  var pages = document.querySelectorAll("[data-page]");
+  var navLinks = document.querySelectorAll("[data-page-link]");
+  var titles = {
+    inicio:"Solo Acres — Terrenos en Arizona",
+    terrenos:"Terrenos disponibles — Solo Acres",
+    nosotros:"Sobre nosotros — Solo Acres",
+    contacto:"Contacto — Solo Acres"
+  };
+
+  function showPage(id){
+    if(!document.getElementById(id)) id = "inicio";
+    pages.forEach(function(p){ p.classList.toggle("active", p.id===id); });
+    navLinks.forEach(function(l){ l.classList.toggle("active", l.getAttribute("data-page-link")===id); });
+    document.title = titles[id] || titles.inicio;
+    closeMobileMenu();
+    window.scrollTo({ top:0, behavior: prefersReduced() ? "auto" : "smooth" });
+  }
+
+  function currentHash(){ return (location.hash || "#inicio").replace("#","") || "inicio"; }
+  window.addEventListener("hashchange", function(){ showPage(currentHash()); });
+  showPage(currentHash());
+
+  /* ---------- NAV SCROLLED STATE ---------- */
+  var navEl = document.querySelector("header.nav");
+  window.addEventListener("scroll", function(){
+    navEl.style.boxShadow = window.scrollY>8 ? "0 8px 24px rgba(0,0,0,.25)" : "none";
+  });
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  function prefersReduced(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  var observer = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add("in"); observer.unobserve(entry.target); }
+    });
+  }, { threshold:0.12 }) : null;
+
+  function setupReveal(nodeList){
+    if(prefersReduced() || !observer){
+      nodeList.forEach(function(el){ el.classList.add("in"); });
+      return;
+    }
+    nodeList.forEach(function(el){ observer.observe(el); });
+  }
+  setupReveal(document.querySelectorAll(".reveal"));
+
+  /* ---------- YEAR ---------- */
+  document.getElementById("year").textContent = "© " + new Date().getFullYear() + " Solo Acres. Todos los derechos reservados.";
+
+  /* ---------- AI ASSISTANT WIDGET ---------- */
+  var aiToggle = document.getElementById("aiToggle");
+  var aiPanel = document.getElementById("aiPanel");
+  var aiClose = document.getElementById("aiClose");
+  var aiMessages = document.getElementById("aiMessages");
+  var aiInput = document.getElementById("aiInput");
+  var aiSend = document.getElementById("aiSend");
+  var aiHistory = [];
+
+  var AI_SYSTEM_PROMPT = [
+    "Eres el asistente virtual de Solo Acres, una empresa de bienes raíces en Phoenix, Arizona que compra y vende terrenos.",
+    "Ayudas a visitantes del sitio a pensar si comprar un terreno tiene sentido para ellos.",
+    "",
+    "Reglas importantes:",
+    "- Da información general y educativa sobre qué factores afectan el valor de un terreno: ubicación, acceso a servicios (agua, electricidad, caminos), crecimiento de la zona, zonificación, uso planeado, condiciones del mercado, costos de mantenimiento e impuestos.",
+    "- NUNCA afirmes de forma definitiva que un terreno específico 'sí' o 'no' es buena inversión, ni prometas ganancias, revalorización o retorno futuro. En vez de eso, explica los factores relevantes y ayuda a la persona a evaluar su propia situación.",
+    "- Deja claro, cuando sea natural, que esto es información general y no asesoría financiera formal, y que para decisiones grandes conviene consultar a un asesor financiero, fiscal o legal.",
+    "- Sé cálido, claro y breve — pocos párrafos cortos, sin tecnicismos innecesarios. Responde siempre en español.",
+    "- Si preguntan por terrenos específicos disponibles, precios exactos, o quieren hablar con una persona, invítalos a llamar al 623-288-4632 o escribir por Facebook a Solo Acres.",
+    "- No inventes datos específicos de terrenos que no se te han dado."
+  ].join("\n");
+
+  function openAiPanel(){
+    aiPanel.classList.add("open");
+    aiPanel.setAttribute("aria-hidden","false");
+    aiToggle.setAttribute("aria-expanded","true");
+    aiInput.focus();
+  }
+  function closeAiPanel(){
+    aiPanel.classList.remove("open");
+    aiPanel.setAttribute("aria-hidden","true");
+    aiToggle.setAttribute("aria-expanded","false");
+  }
+  aiToggle.addEventListener("click", function(){
+    aiPanel.classList.contains("open") ? closeAiPanel() : openAiPanel();
+  });
+  aiClose.addEventListener("click", closeAiPanel);
+
+  function addAiMessage(role, text){
+    var div = document.createElement("div");
+    div.className = "ai-msg " + (role === "user" ? "ai-msg-user" : "ai-msg-bot");
+    div.textContent = text;
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    return div;
+  }
+
+  async function sendAiMessage(){
+    var text = aiInput.value.trim();
+    if(!text || aiSend.disabled) return;
+    aiInput.value = "";
+    aiSend.disabled = true;
+    addAiMessage("user", text);
+    aiHistory.push({ role:"user", content:text });
+
+    var typingEl = document.createElement("div");
+    typingEl.className = "ai-msg ai-msg-typing";
+    typingEl.textContent = "Escribiendo…";
+    aiMessages.appendChild(typingEl);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+
+    try{
+      var res = await fetch("https://api.anthropic.com/v1/messages", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify({
+          model:"claude-sonnet-4-6",
+          max_tokens:1000,
+          system:AI_SYSTEM_PROMPT,
+          messages:aiHistory
+        })
+      });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      var reply = (data.content||[]).map(function(b){ return b.type==="text" ? b.text : ""; }).join("\n").trim();
+      typingEl.remove();
+      if(!reply){ reply = "No pude generar una respuesta. Intenta de nuevo o llámanos al 623-288-4632."; }
+      addAiMessage("bot", reply);
+      aiHistory.push({ role:"assistant", content:reply });
+    }catch(err){
+      typingEl.remove();
+      addAiMessage("bot", "Hubo un problema de conexión con el asistente. Intenta de nuevo, o llámanos directamente al 623-288-4632.");
+    }finally{
+      aiSend.disabled = false;
+    }
+  }
+
+  aiSend.addEventListener("click", sendAiMessage);
+  aiInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); sendAiMessage(); }
+  });
+
+})();
+</script>
+</body>
+</html>
